@@ -1,0 +1,134 @@
+{
+  "name": "@dogukan-cengiz/dokitify",
+  "productName": "Dokitify",
+  "version": "2.0.2",
+  "description": "Dokitify - offline-first music player with account-free global music discovery, optional personalized discovery and YouTube audio streaming",
+  "main": "main.js",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dogukancengizz/Dokitify.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check.js",
+    "test": "node scripts/test-ytdlp.js && node scripts/test-profiles-backup.js && node scripts/test-workspace-playback.js && node scripts/test-electron-runtime-installer.js",
+    "check:build": "node scripts/check-build-config.js",
+    "check:secrets": "node scripts/check-secrets.js",
+    "check:repo": "npm run check && npm test && npm run check:build && npm run check:bat && npm run check:secrets",
+    "fetch-ytdlp": "node scripts/fetch-ytdlp.js",
+    "pack": "node scripts/fetch-ytdlp.js && electron-builder --win --x64 --dir --publish never",
+    "dist": "node scripts/fetch-ytdlp.js && electron-builder --win --x64 --publish never",
+    "dist:setup": "node scripts/fetch-ytdlp.js && electron-builder --win nsis --x64 --publish never",
+    "dist:portable": "node scripts/fetch-ytdlp.js && electron-builder --win portable --x64 --publish never",
+    "dist:msi": "node scripts/fetch-ytdlp.js && electron-builder --win msi --x64 --publish never",
+    "check:bat": "node scripts/check-bat-files.js",
+    "install:electron-runtime": "node scripts/install-electron-runtime.js"
+  },
+  "devDependencies": {
+    "electron": "39.8.10",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "music-metadata": "^10.0.0"
+  },
+  "build": {
+    "appId": "com.dokitify.app",
+    "productName": "Dokitify",
+    "copyright": "Copyright © 2026 Muhammed Doğukan Cengiz",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "src/**",
+      "build/icon.png",
+      "LICENSE.txt",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "Dokitify"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "license": "build/license_en.txt",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "Dokitify",
+      "artifactName": "Dokitify-Setup.${ext}",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "allowElevation": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Dokitify-Portable.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "LICENSE.txt",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "yt-dlp.exe"
+        ]
+      }
+    ],
+    "msi": {
+      "artifactName": "Dokitify-Setup.${ext}",
+      "oneClick": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    }
+  },
+  "author": {
+    "name": "Muhammed Doğukan Cengiz",
+    "email": "dokitify@dogukancengiz.com",
+    "url": "https://dokitify.dogukancengiz.com/"
+  },
+  "homepage": "https://dokitify.dogukancengiz.com/",
+  "keywords": [
+    "music-player",
+    "electron",
+    "windows",
+    "offline-first",
+    "yt-dlp",
+    "youtube",
+    "ad-free",
+    "desktop-app"
+  ],
+  "allowScripts": {
+    "electron@39.8.10": true
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
