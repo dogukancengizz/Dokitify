@@ -1,0 +1,83 @@
+# Dependencies and generated build output
+node_modules/
+dist/
+
+# Local build and diagnostic logs
+BUILD-LOG*.txt
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Downloaded runtime binaries (fetched and checksum-verified by the build)
+resources/bin/yt-dlp*
+
+# Environment files and local package-manager credentials
+.env
+.env.*
+!.env.example
+.npmrc
+!.npmrc.example
+.netrc
+credentials*.json
+client_secret*.json
+secrets*.json
+*.secret
+*.token
+config.local.*
+settings.local.*
+
+# Private keys, certificates and signing material
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+*.mobileprovision
+
+# Local user data, caches, backups and downloaded media
+.Dokitify/
+.dokitify/
+user-data/
+userdata/
+backups/
+backups/**
+downloads/
+downloads/**
+Downloads/
+Music/
+**/user-data/
+**/userdata/
+**/backups/
+**/downloads/
+**/Music/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.bak
+*.backup
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.aac
+*.wma
+*.aiff
+*.aif
+*.ape
+*.alac
+*.webm
+*.mp4
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
